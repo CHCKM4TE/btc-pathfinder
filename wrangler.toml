@@ -1,7 +1,8 @@
-name = "btcpathfind"
+name = "btc-pathfinder"
 main = "worker/index.js"
 compatibility_date = "2024-05-01"
+route = { pattern = "/api/*", zone_name = "example.com" }
 
 [[kv_namespaces]]
 binding = "KV_GRAPH"
-id = "0a7843e094484da5b1de81129008069f"
+id = "${KV_GRAPH_ID}"

@@ -34,10 +34,21 @@ async function findPath(from, to) {
 
   try {
     const response = await fetch(`/api/path?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`);
-    if (!response.ok) {
-      throw new Error(`Request failed: ${response.status}`);
+    const contentType = response.headers.get('content-type') || '';
+
+    let data;
+    if (contentType.includes('application/json')) {
+      data = await response.json();
+    } else {
+      const text = await response.text();
+      const snippet = text.slice(0, 160).trim();
+      throw new Error(`Unexpected response (${response.status}): ${snippet || 'non-JSON payload'}`);
     }
-    const data = await response.json();
+
+    if (!response.ok) {
+      const errorMsg = (data && data.progress?.[data.progress.length - 1]) || `Request failed: ${response.status}`;
+      throw new Error(errorMsg);
+    }
 
     (data.progress || []).forEach((line) => addLog(line));
     statusLabel.textContent = data.path ? 'Path found' : 'No path within bounds';
