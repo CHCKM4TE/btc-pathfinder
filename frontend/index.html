@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTC Pathfinder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <main class="app-shell">
+    <section class="card">
+      <header class="card__header">
+        <p class="eyebrow">Bitcoin Graph Explorer</p>
+        <h1>Find the shortest path between two addresses</h1>
+        <p class="lede">Connect a start address to a target address through recent Bitcoin transactions. Powered by Cloudflare Workers and Blockchair.</p>
+      </header>
+      <form id="path-form" class="form">
+        <label class="field">
+          <span>Start Address</span>
+          <input type="text" id="from" name="from" placeholder="bc1q..." required />
+        </label>
+        <label class="field">
+          <span>Target Address</span>
+          <input type="text" id="to" name="to" placeholder="1A1z..." required />
+        </label>
+        <button type="submit" class="cta">CONNECT</button>
+      </form>
+      <section class="progress" aria-live="polite">
+        <div class="progress__header">
+          <h2>Live progress</h2>
+          <span class="status" id="status">Waiting to start</span>
+        </div>
+        <div id="progress-log" class="progress__log"></div>
+      </section>
+      <section class="results" id="results" aria-live="polite">
+        <h2>Path</h2>
+        <div id="path-output" class="path-output">No search yet.</div>
+      </section>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
